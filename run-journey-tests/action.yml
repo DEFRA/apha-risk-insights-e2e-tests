@@ -153,7 +153,13 @@ runs:
       env:
         PUBLISHED: ${{ steps.refs.outputs.published }}
       run: |
-        if [ -n "$PUBLISHED" ]; then
+        # Temporary: until apha-incubator-core#8 merges, core has no
+        # start-ci.sh, only start.sh --ci, which builds every service. Remove
+        # this fallback once it has merged
+        if [ ! -x scripts/start-ci.sh ]; then
+          echo "::notice::apha-incubator-core has no start-ci.sh yet, so building every service with start.sh --ci"
+          ./scripts/start.sh --ci
+        elif [ -n "$PUBLISHED" ]; then
           ./scripts/start-ci.sh "--published=$PUBLISHED"
         else
           ./scripts/start-ci.sh
