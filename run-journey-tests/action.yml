@@ -154,9 +154,9 @@ runs:
         PUBLISHED: ${{ steps.refs.outputs.published }}
       run: |
         if [ -n "$PUBLISHED" ]; then
-          ./scripts/start.sh --ci "--published=$PUBLISHED"
+          ./scripts/start-ci.sh "--published=$PUBLISHED"
         else
-          ./scripts/start.sh --ci
+          ./scripts/start-ci.sh
         fi
 
     - name: Load test data
